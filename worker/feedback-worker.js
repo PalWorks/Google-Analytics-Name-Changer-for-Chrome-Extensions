@@ -75,8 +75,27 @@ function diagnosticsTable(diagnostics) {
   return `<table style="border-collapse:collapse;font-size:13px">${rows}</table>`;
 }
 
+// Names this Worker's submissions in the shared palworks-feedback-log namespace.
+const FEEDBACK_PRODUCT = 'ga4-name-changer';
+
+// Feedback counter for the PalWorks ops dashboard (added 2026-11-30). After a submission has
+// been delivered, it writes one KV key naming the product, the kind and the time, never the
+// message, a name or an address. Best-effort by design: with no binding it does nothing, a
+// failed write is swallowed, and the write finishes after the response through waitUntil, so it
+// can never change what the person submitting sees. Keys expire after 400 days.
+function countFeedback(env, ctx, kind) {
+  try {
+    if (!env || !env.FEEDBACK_LOG) return;
+    const key = `${FEEDBACK_PRODUCT}/${kind}/${new Date().toISOString()}/${crypto.randomUUID().slice(0, 8)}`;
+    const write = env.FEEDBACK_LOG.put(key, '1', { expirationTtl: 400 * 86400 }).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(write);
+  } catch {
+    // never let the counter affect the reply
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
 
     if (request.method === 'OPTIONS') {
@@ -142,6 +161,7 @@ export default {
     if (!sent.ok) {
       return json(502, { error: 'delivery failed', detail: await sent.text() }, origin);
     }
+    countFeedback(env, ctx, 'feedback');
     return json(200, { ok: true }, origin);
   }
 };

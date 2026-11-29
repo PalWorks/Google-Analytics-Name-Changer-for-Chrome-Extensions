@@ -167,7 +167,7 @@ Click **Export** to download a JSON backup of all your mappings. Click **Import*
 
 The extension processes page text locally inside your browser and stores only the display names you type. It has no analytics and no telemetry, and nothing about your Google Analytics data is ever transmitted, including with auto-naming enabled.
 
-The one exception is the feedback form on the settings page: when you fill it in and press send, the name, email, message and the installation details shown to you on that same page are posted to a relay that forwards them by email, so your report can be answered. It sends nothing unless you submit it, the diagnostics contain no slugs, names, account numbers or URLs, and if the relay is unreachable the form falls back to your own mail client. See [privacy.html](privacy.html) and [DECISIONS.md](DECISIONS.md) ADR-016.
+The one exception is the feedback form on the settings page: when you fill it in and press send, the name, email, message and the installation details shown to you on that same page are posted to a relay that forwards them by email, so your report can be answered. It sends nothing unless you submit it, the diagnostics contain no slugs, names, account numbers or URLs, and if the relay is unreachable the form falls back to your own mail client. See [privacy.html](privacy.html) and [DECISIONS.md](DECISIONS.md) ADR-016. The relay also records that a message was delivered, and when (no content, name or address), so the developer can see unanswered feedback at a glance.
 
 If you are signed into Chrome, `chrome.storage.sync` may sync your mappings between your devices via your Google account, subject to [Google's privacy policy](https://policies.google.com/privacy).
 

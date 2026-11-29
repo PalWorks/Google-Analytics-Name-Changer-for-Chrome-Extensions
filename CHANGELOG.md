@@ -4,6 +4,14 @@ All notable changes to Google Analytics (GA4) Name Changer for Chrome Extension 
 
 ---
 
+## Unreleased (feedback relay only, 2026-11-29T20:11:49+00:00)
+
+- **The feedback relay counts delivered messages for the developer's ops dashboard.** After a
+  message is sent, the Worker writes one key to a shared KV namespace (`palworks-feedback-log`)
+  naming the product, the kind (`feedback`) and the time. Never the message, the name, the email
+  address or the diagnostics. The write is best-effort and happens after the reply, so it cannot
+  change what the user sees. Keys expire after 400 days. The extension itself is unchanged.
+
 ## [1.1.0] — 2026-09-21
 
 **First public release.** Version 1.0.0 was never published: it required every name to be
